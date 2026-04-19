@@ -10,6 +10,10 @@ Repository: [github.com/yusuferoglu52/youtube_video_summarizer](https://github.c
 - Summaries powered by **Gemini**; sidebar controls for **API key** (session only), **output language** (Turkish / English), length, format, and model selection.
 - Long transcripts are chunked and merged into a single summary.
 - Summary history and cache files are stored locally (the API key is not written to disk).
+🎯 Key moments extraction with timestamps
+🧠 AI-powered structured summaries
+🌍 Multi-language output (TR/EN)
+📊 Adjustable summary length & format
 
 ## Requirements
 
