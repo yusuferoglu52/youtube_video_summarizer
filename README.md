@@ -1,25 +1,23 @@
 # YouTube Video Summarizer
 
-**EN:** Turn captioned YouTube videos into structured summaries with Google Gemini — key moments, quizzes, action items, and more.
+Turn captioned YouTube videos into structured summaries with Google Gemini — key moments, quizzes, action items, and more.
 
-**TR:** Altyazılı YouTube videolarını Google Gemini ile yapılandırılmış özetlere dönüştürür: önemli anlar, mini sınav, aksiyon maddeleri ve benzeri bölümler.
+Repository: [github.com/yusuferoglu52/youtube_video_summarizer](https://github.com/yusuferoglu52/youtube_video_summarizer)
 
-Repo: [github.com/yusuferoglu52/youtube_video_summarizer](https://github.com/yusuferoglu52/youtube_video_summarizer)
+## Features
 
-## Özellikler
+- Works with a YouTube URL or video ID; warns when no caption/transcript is available.
+- Summaries powered by **Gemini**; sidebar controls for **API key** (session only), **output language** (Turkish / English), length, format, and model selection.
+- Long transcripts are chunked and merged into a single summary.
+- Summary history and cache files are stored locally (the API key is not written to disk).
 
-- YouTube URL veya video ID ile çalışır; altyazı/transkript yoksa uyarı verir.
-- **Gemini** ile özet; yan panelden **API anahtarı** (oturum süresince), **çıktı dili** (Türkçe / İngilizce), uzunluk, format ve model seçimi.
-- Uzun transkriptlerde parçalayıp birleştirerek özet üretir.
-- Özet geçmişi ve önbellek dosyaları yerelde tutulur (API anahtarı dosyaya yazılmaz).
+## Requirements
 
-## Gereksinimler
+- Python **3.10+** (the Docker image uses **3.12**)
+- A **Gemini API** key from [Google AI Studio](https://aistudio.google.com/apikey) or Google Cloud
+- The video must have an **available caption / transcript** (auto-generated or user-uploaded)
 
-- Python **3.10+** (Docker imajı **3.12** kullanır)
-- [Google AI Studio](https://aistudio.google.com/apikey) veya Google Cloud üzerinden **Gemini API** anahtarı
-- Videoda **erişilebilir altyazı / transkript** olmalı (otomatik veya kullanıcı yüklemesi)
-
-## Kurulum
+## Setup
 
 ```bash
 git clone https://github.com/yusuferoglu52/youtube_video_summarizer.git
@@ -43,12 +41,12 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Tarayıcıda varsayılan olarak `http://localhost:8501` açılır.
+The app opens at `http://localhost:8501` by default.
 
-## API anahtarı
+## API key
 
-- **Yerel:** Uygulama açıldığında yan paneldeki alana Gemini API anahtarını girin (yalnızca oturum belleğinde tutulur, repoya eklenmez).
-- **Streamlit Cloud:** Proje kökündeki `.streamlit/secrets.toml.example` dosyasına bakın; panelde `GOOGLE_API_KEY` tanımlayın. Gerçek `secrets.toml` dosyasını **asla** Git’e commit etmeyin.
+- **Local:** Enter your Gemini API key in the sidebar when the app loads. It is kept in session state only and is not committed to the repo.
+- **Streamlit Cloud:** See `.streamlit/secrets.toml.example` and set `GOOGLE_API_KEY` in the Cloud secrets UI. Never commit a real `secrets.toml` file to Git.
 
 ## Docker
 
@@ -57,12 +55,12 @@ docker build -t youtube-summarizer .
 docker run --rm -p 8501:8501 youtube-summarizer
 ```
 
-Anahtarı konteyner içinde Streamlit arayüzünden girebilir veya ortam değişkeni / gizli yönetimi ile sağlayabilirsiniz (dağıtımınıza göre).
+You can enter the key in the Streamlit UI inside the container, or supply it via environment variables / your platform’s secret management.
 
-## Güvenlik
+## Security
 
-API anahtarları, `.env` ve `secrets.toml` için kontrol listesi: [SECURITY.md](SECURITY.md).
+Checklist for API keys, `.env`, and `secrets.toml`: [SECURITY.md](SECURITY.md).
 
-## Lisans
+## License
 
-Bu proje [MIT License](LICENSE) ile lisanslanmıştır.
+This project is licensed under the [MIT License](LICENSE).
